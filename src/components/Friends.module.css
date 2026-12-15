@@ -1,0 +1,363 @@
+.page {
+  max-width: 62rem;
+}
+
+.cols {
+  display: flex;
+  gap: 2.75rem;
+  align-items: flex-start;
+}
+
+.col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rail {
+  flex: 0 0 15.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+}
+
+.railHead {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rail > .railHead:first-child {
+  margin-top: 0;
+}
+
+.quiet {
+  margin: 0.25rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.empty {
+  margin: 2rem 0;
+  max-width: 28rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.request {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px dashed #9a9993;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+
+.reqActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ink);
+  margin-top: 1rem;
+}
+
+.post {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post:hover .title {
+  color: var(--orange);
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #e4e3dd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.meta {
+  font-size: 0.8438rem;
+  color: var(--muted);
+}
+
+.meta b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.6875rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.excerpt {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: #3b3b38;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.chip {
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background: #e3ebe5;
+  color: #37533f;
+  font-weight: 600;
+}
+
+.friend {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+
+.fname {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.fname small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.x {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--faint, var(--muted));
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.x:hover {
+  color: var(--ink);
+  background: rgba(55, 53, 47, 0.06);
+}
+
+.invite {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.invite input {
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid #b5b4ad;
+  background: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 860px) {
+  .cols {
+    flex-direction: column-reverse;
+  }
+  .rail {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  padding: 0.625rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 2px 0 var(--orange);
+}
+
+.tabs + .feed {
+  border-top: 0;
+  margin-top: 0;
+}
+
+.thumb {
+  flex: 0 0 auto;
+  width: 8rem;
+  height: 6rem;
+  object-fit: cover;
+  border-radius: 6px;
+  align-self: center;
+}
+
+.friendWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.nudgeBtn {
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nudgeBtn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.nudged {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.nudgePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.nudgeChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.nudgeChips button {
+  padding: 0.4375rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #b5b4ad;
+  background: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.nudgeChips button:hover {
+  border-color: var(--ink);
+}
+
+.nudgePanel form {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.nudgePanel input {
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  border: 1px solid #b5b4ad;
+  background: #fff;
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.nudgePanel .btn {
+  height: 2.25rem;
+  padding: 0 0.875rem;
+}
+
+.wa {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.wa:hover {
+  color: var(--orange);
+}
+
+/* The Anstupsen button sits under the name, in line with it (avatar width + gap) */
+.nudgeRow {
+  padding: 0 0 0.75rem 2.625rem;
+  border-bottom: 1px solid var(--line);
+  margin-top: -0.25rem;
+}
+
+.friendWrap > .friend:has(+ .nudgeRow) {
+  border-bottom: 0;
+}
+
+.nudgePanel {
+  padding-top: 0.25rem;
+}

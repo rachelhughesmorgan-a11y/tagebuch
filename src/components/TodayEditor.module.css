@@ -1,0 +1,610 @@
+.loading {
+  min-height: 60vh;
+}
+
+.save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.save[data-state="saved"] {
+  color: var(--good);
+}
+
+.save[data-state="error"] {
+  color: var(--pen);
+}
+
+/* ── Start: writing ideas ──────────────────────── */
+.prompts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: -0.25rem;
+}
+
+.chip {
+  height: 2rem;
+  padding: 0 0.875rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: rgba(55, 53, 47, 0.25);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── The writing itself ────────────────────────── */
+.writing {
+  width: 100%;
+  min-height: 12rem;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  line-height: 1.7;
+  padding: 0;
+  caret-color: var(--accent);
+}
+
+.writing:focus,
+.writing:focus-visible {
+  outline: none;
+}
+
+.writing::placeholder {
+  color: var(--faint);
+}
+
+/* ── Photos ────────────────────────────────────── */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.625rem;
+}
+
+.print {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.print img,
+.uploading,
+.addPhoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  object-fit: cover;
+  display: block;
+}
+
+.uploading {
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addPhoto {
+  border: 1.5px dashed var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.addPhoto:hover {
+  border-color: var(--faint);
+  color: var(--ink);
+}
+
+.caption {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  padding: 0.1rem 0.15rem;
+  outline: none;
+}
+
+.caption::placeholder {
+  color: var(--faint);
+}
+
+.removePhoto {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  border: 0;
+  background: rgba(55, 53, 47, 0.7);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.print:hover .removePhoto,
+.removePhoto:focus-visible {
+  opacity: 1;
+}
+
+/* ── Mood ──────────────────────────────────────── */
+.mood {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.moodLabel {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+
+.moodBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.125rem;
+  padding: 0 0.875rem;
+  border-radius: 1.0625rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.moodBtn i {
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+}
+
+.moodBtn:hover {
+  border-color: var(--faint);
+}
+
+.moodBtn[aria-pressed="true"] {
+  border: 1.5px solid var(--ink);
+  font-weight: 600;
+}
+
+.moodNote {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  padding: 0.4rem 0;
+  outline: none;
+  margin-top: -0.5rem;
+}
+
+.moodNote:focus {
+  border-bottom-color: var(--faint);
+}
+
+.moodNote::placeholder {
+  color: var(--faint);
+}
+
+/* ── Grammar goal for today ────────────────────── */
+.challenge {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 2px;
+  background: var(--wash-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.challenge > div {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+}
+
+.challengeTag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.challengeHint {
+  color: var(--ink-soft);
+}
+
+.challenge em {
+  flex-basis: 100%;
+  font-style: normal;
+  color: var(--ink-soft);
+}
+
+.challenge button {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.challenge button:hover {
+  background: rgba(55, 53, 47, 0.08);
+  color: var(--ink);
+}
+
+/* ── Top bar: back to the start page ──────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 1.75rem;
+  min-height: 3.5rem;
+}
+
+.back {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.topRight {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ── Floating toolbar ──────────────────────────── */
+.bar {
+  position: sticky;
+  bottom: 1.5rem;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.4375rem;
+  border-radius: 1.75rem;
+  background: var(--bar);
+  color: #ffffff;
+  box-shadow: 0 12px 32px rgba(55, 53, 47, 0.22);
+  z-index: 5;
+}
+
+.umlauts {
+  display: flex;
+}
+
+.umlauts button {
+  width: 2rem;
+  height: 2.375rem;
+  border-radius: 11px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.0625rem;
+  cursor: pointer;
+}
+
+.umlauts button:hover,
+.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 0.25rem;
+}
+
+.grow {
+  flex: 1;
+}
+
+.ghost {
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.07);
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.go {
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.go:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.ghost:disabled,
+.go:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.filedDark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: #9fd8cc;
+}
+
+/* ── Review ────────────────────────────────────── */
+.reviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.reviewHead > :first-child {
+  flex: 1 1 28rem;
+  min-width: 0;
+}
+
+.reviewActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--good);
+  padding: 0 0.5rem;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: 14px;
+  background: var(--soft);
+  font-size: 0.875rem;
+}
+
+.notice span {
+  flex: 1;
+}
+
+.notice em {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--n-green-l);
+  color: var(--good);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.error {
+  margin: 0;
+  color: var(--pen);
+  font-size: 0.875rem;
+}
+
+.levelPick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.5rem;
+  padding: 0 0.25rem 0 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.levelPick select {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.levelPick option {
+  color: var(--ink);
+}
+
+/* ── Already-corrected parts (read-only while you write on) ── */
+/* The new part you're writing sits on top. */
+.newPart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: -0.5rem;
+}
+
+.newLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.newHint {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Earlier, already corrected parts, below and quieter. */
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 1rem 1.125rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+}
+
+.done p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.done p b {
+  margin-right: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doneBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.doneBar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--good);
+  font-weight: 600;
+}
+
+.doneBar button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.doneBar button:last-child {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.challenge[data-note] {
+  background: #fff7d1;
+}
+
+.challenge[data-note] .challengeTag {
+  color: #7a5b00;
+}

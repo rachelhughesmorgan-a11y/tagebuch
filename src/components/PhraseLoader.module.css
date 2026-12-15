@@ -1,0 +1,259 @@
+.backdrop {
+  position: fixed;
+  inset: 0 0 0 272px; /* leave the sidebar visible */
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  animation: fade 200ms ease-out;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card {
+  width: 100%;
+  max-width: 34rem;
+  background: var(--paper);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(55, 53, 47, 0.14);
+  overflow: hidden;
+  animation: rise 260ms ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.375rem 1.75rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.progressTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.progressTop b {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.stepNow {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sage), var(--good));
+  transition: width 2s ease-out;
+  position: relative;
+}
+
+.bar span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* ── The guessing game ── */
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.375rem 1.75rem 1.625rem;
+  background: var(--side);
+  overflow: hidden;
+}
+
+.gameHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.score {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--good);
+}
+
+.streak {
+  font-style: normal;
+  color: var(--ink);
+  animation: bump 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes bump {
+  from { transform: scale(0.6); }
+  to { transform: none; }
+}
+
+.de {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--ink);
+  animation: in 0.35s ease-out;
+}
+
+@keyframes in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.option {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, background 0.2s;
+}
+
+.option[data-state="open"]:hover {
+  border-color: var(--ink);
+  transform: translateX(3px);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option[data-state="right"] {
+  border-color: var(--good);
+  background: var(--n-green-l);
+  font-weight: 600;
+  animation: bump 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.option[data-state="wrong"] {
+  border-color: #f0b5b5;
+  background: var(--n-red-l);
+  animation: shake 0.35s;
+}
+
+.option[data-state="off"] {
+  opacity: 0.45;
+}
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.reveal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  animation: in 0.3s ease-out;
+}
+
+.verdict {
+  margin: 0;
+  width: 100%;
+  font-weight: 700;
+  color: var(--good);
+}
+
+.reveal[data-right="false"] .verdict {
+  color: var(--ink-soft);
+}
+
+.example {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.next {
+  height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* A little burst of confetti for a right answer. */
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: hsl(calc(var(--i) * 47) 70% 58%);
+  animation: burst 0.9s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  --a: calc(var(--i) * 25.7deg);
+}
+
+@keyframes burst {
+  from { transform: rotate(var(--a)) translateY(0) rotate(0); opacity: 1; }
+  to { transform: rotate(var(--a)) translateY(-150px) rotate(360deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+  .de, .reveal, .option, .streak { animation: none; }
+}

@@ -1,0 +1,72 @@
+.svg {
+  display: block;
+}
+
+.grid {
+  stroke: #e2e1dc;
+}
+
+.base {
+  stroke: var(--ink);
+}
+
+.axis {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.area {
+  fill: var(--sage);
+  opacity: 0.16;
+}
+
+.line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: var(--ink);
+}
+
+.dotLast {
+  fill: var(--orange);
+}
+
+.val {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.valLast {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--orange);
+}
+
+.change {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--accent);
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.empty p {
+  margin: 0;
+  max-width: 22rem;
+}

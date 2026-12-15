@@ -1,0 +1,256 @@
+/* One white page floating on the grey; the cards inside are just sections of it. */
+.sheet {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  margin-block: 0.5rem 2.5rem;
+  padding: 2.5rem 3rem 3rem;
+  gap: 2rem;
+}
+
+.sheet :global(.card) {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.tiles > :global(.card) {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--ink);
+}
+
+.row {
+  align-items: start;
+}
+
+.sheet h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.tiles small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.375rem;
+}
+
+.tiles b {
+  display: block;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.tiles span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.375rem;
+}
+
+.tiles em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.accent {
+  color: var(--orange);
+}
+
+.good {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--pen);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.sub {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+  display: block;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-top: 0.75rem;
+}
+
+.dayHead {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+
+.day {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--soft);
+}
+
+.day[data-on="true"] {
+  background: var(--sage);
+}
+
+.day[data-future="true"] {
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+
+.day[data-today="true"] {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.common {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.common li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.commonText {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem;
+}
+
+.commonText b {
+  font-weight: 600;
+}
+
+.commonText span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.example {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.meter {
+  width: 7.5rem;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--soft);
+  flex-shrink: 0;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--sage);
+}
+
+.n {
+  width: 2.5rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+@media (max-width: 1000px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.faint {
+  color: var(--faint);
+  font-weight: 400 !important;
+}
+
+/* The goal: the big number is a button that opens a small menu. */
+.levelWrap {
+  position: relative;
+}
+.levelPick {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 1.25rem 0 0;
+  margin: 0;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.15rem center;
+}
+.levelMenu {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  min-width: 5.5rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #e5e5e5);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.levelMenu button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.levelMenu button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
